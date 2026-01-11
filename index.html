@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Greenfield Hospital — Care When You Need It</title>
+  <meta name="description"
+    content="Greenfield Hospital — emergency care, specialists, patient services. Book appointments, contact staff, find doctors and services." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="branding">
+        <div class="logo">GH</div>
+        <div>
+          <h1 class="site-title">Greenfield Hospital</h1>
+          <p class="tagline">Trusted care for your family</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul id="nav-links" style="align-items: center;">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#doctors">Doctors</a></li>
+          <li><a href="documentation.html" target="_blank" style="font-weight: 600; font-size: 0.9rem;">Docs</a></li>
+          <li><button id="book-btn" class="btn primary">Book Appointment</button></li>
+          <li><button id="staff-portal-btn" class="btn small">Staff Portal</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="public-view">
+      <section class="hero container" aria-label="Welcome">
+        <div class="hero-content">
+          <h2>Compassionate care.<br>Advanced medicine.</h2>
+          <p>Open 24/7 for emergency services. Book appointments, see specialists, or get telehealth support.</p>
+          <div class="hero-actions">
+            <a href="tel:+1234567890" class="btn">Call +1 (234) 567-890</a>
+            <button id="book-cta" class="btn primary">Book Appointment</button>
+          </div>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800"
+            alt="Hospital interior" />
+        </div>
+      </section>
+
+      <!-- Unified Patient Insight (Visible if appointments exist) -->
+      <section id="patient-insight" class="section container" hidden>
+        <div class="dashboard-header">
+          <h3>Welcome Back</h3>
+          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 0;">
+            <div class="stat-item">
+              <span class="label">Next Appointment</span>
+              <span class="value" id="next-appt-date">None</span>
+            </div>
+            <div class="stat-item">
+              <span class="label">Total Visits</span>
+              <span class="value" id="total-visits">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h4>Your Upcoming Appointments</h4>
+            <div id="patient-appointments">Loading...</div>
+          </div>
+          <div class="card">
+            <h4>Health Records Highlights</h4>
+            <ul class="health-list" id="health-records-list">
+              <li>No records found.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section container">
+        <div class="section-header">
+          <h3>Our Services</h3>
+          <p class="muted">Comprehensive healthcare solutions for every stage of life.</p>
+        </div>
+        <div class="search-row">
+          <input id="service-search" type="search" placeholder="Search services (e.g., radiology, pediatrics)" />
+          <select id="service-filter">
+            <option value="">All Services</option>
+            <option value="clinical">Clinical</option>
+            <option value="diagnostic">Diagnostic</option>
+            <option value="support">Support</option>
+          </select>
+        </div>
+        <ul id="services-list" class="grid" aria-live="polite">
+          <li class="card" data-type="clinical">
+            <h4>General Medicine</h4>
+            <p>Primary care, chronic disease management, and preventive care.</p>
+            <div class="muted mt-auto">Hours: Mon–Fri 8am–5pm</div>
+          </li>
+          <li class="card" data-type="diagnostic">
+            <h4>Radiology</h4>
+            <p>X-ray, CT, MRI — fast imaging with expert interpretation.</p>
+            <div class="muted mt-auto">On-site 24/7 for emergencies</div>
+          </li>
+          <li class="card" data-type="clinical">
+            <h4>Pediatrics</h4>
+            <p>Child-centered care from newborns through teens.</p>
+            <div class="muted mt-auto">Vaccinations and wellness checks</div>
+          </li>
+          <li class="card" data-type="support">
+            <h4>Pharmacy</h4>
+            <p>On-site pharmacy with prescription counseling.</p>
+            <div class="muted mt-auto">Refill pickup & delivery options</div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="doctors" class="section container">
+        <div class="section-header">
+          <h3>Meet Our Doctors</h3>
+          <p class="muted">World-class specialists dedicated to your wellbeing.</p>
+        </div>
+        <div class="search-row">
+          <input id="doctor-search" type="search" placeholder="Search by name or specialty" />
+          <select id="doctor-filter">
+            <option value="">All Specialties</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="radiology">Radiology</option>
+            <option value="general">General Medicine</option>
+            <option value="surgery">Surgery</option>
+          </select>
+        </div>
+        <ul id="doctors-list" class="grid" aria-live="polite">
+          <li class="card" data-specialty="general">
+            <h4>Dr. Ana Lee</h4>
+            <p class="muted">General Medicine</p>
+            <p>Focus: primary care, diabetes management</p>
+            <button class="btn tiny primary mt-auto book-from-card">Book Visit</button>
+          </li>
+          <li class="card" data-specialty="radiology">
+            <h4>Dr. Miguel Santos</h4>
+            <p class="muted">Radiology</p>
+            <p>Focus: musculoskeletal imaging, CT/MRI</p>
+            <button class="btn tiny primary mt-auto book-from-card">Book Visit</button>
+          </li>
+          <li class="card" data-specialty="pediatrics">
+            <h4>Dr. Priya Kumar</h4>
+            <p class="muted">Pediatrics</p>
+            <p>Focus: newborn care, immunizations</p>
+            <button class="btn tiny primary mt-auto book-from-card">Book Visit</button>
+          </li>
+          <li class="card" data-specialty="surgery">
+            <h4>Dr. Ethan Kim</h4>
+            <p class="muted">Surgery</p>
+            <p>Focus: minimally invasive procedures</p>
+            <button class="btn tiny primary mt-auto book-from-card">Book Visit</button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- New Appointment Section (Replacing Modal) -->
+      <section id="booking-section" class="container">
+        <div class="section-header">
+          <h3>Book an Appointment</h3>
+          <p class="muted" style="text-align: center;">Quick and easy scheduling for your next visit.</p>
+        </div>
+        <form id="appointment-form" class="booking-form" novalidate>
+          <div class="form-group">
+            <label for="patient-name">Full name *</label>
+            <input id="patient-name" name="name" type="text" required placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label for="patient-email">Email *</label>
+            <input id="patient-email" name="email" type="email" required placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="patient-phone">Phone *</label>
+            <input id="patient-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label for="dept">Department *</label>
+            <select id="dept" name="department" required>
+              <option value="">Choose…</option>
+              <option value="general">General Medicine</option>
+              <option value="pediatrics">Pediatrics</option>
+              <option value="radiology">Radiology</option>
+              <option value="surgery">Surgery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="doctor">Preferred doctor</label>
+            <select id="doctor" name="doctor">
+              <option value="">Any</option>
+              <option value="Dr. Ana Lee">Dr. Ana Lee</option>
+              <option value="Dr. Miguel Santos">Dr. Miguel Santos</option>
+              <option value="Dr. Priya Kumar">Dr. Priya Kumar</option>
+              <option value="Dr. Ethan Kim">Dr. Ethan Kim</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="appt-date">Date *</label>
+            <input id="appt-date" name="date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="appt-time">Time *</label>
+            <input id="appt-time" name="time" type="time" required />
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn primary" style="width: 100%;">Confirm Appointment</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Staff Portal Login (Modal-like) -->
+    <div id="staff-login-view" class="dashboard-view container" hidden>
+      <div class="section-header" style="text-align: center;">
+        <h3>Staff Login</h3>
+        <p class="muted">Access your clinical or administrative dashboard</p>
+      </div>
+      <div class="card" style="max-width: 400px; margin: 0 auto;">
+        <form id="staff-login-form" class="booking-form" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label for="staff-email">Staff Email</label>
+            <input id="staff-email" name="email" type="email" placeholder="doctor@hospital.com" required />
+          </div>
+          <div class="form-group">
+            <label for="staff-password">Password</label>
+            <input id="staff-password" name="password" type="password" placeholder="••••••••" required />
+          </div>
+          <div id="login-error" class="muted" style="color: var(--danger); text-align: center; font-weight: 600;"
+            hidden>Invalid credentials</div>
+          <button type="submit" class="btn primary" style="width: 100%;">Login to Portal</button>
+          <button type="button" id="login-cancel" class="btn" style="width: 100%;">Back to Public Site</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboards -->
+    <div id="doctor-dashboard" class="dashboard-view container" hidden>
+      <div class="dashboard-header">
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <h3 id="doctor-welcome">Doctor Dashboard</h3>
+          <button class="btn tiny logout-btn">Logout</button>
+        </div>
+        <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 0;">
+          <div class="stat-item">
+            <span class="label">Today's Appointments</span>
+            <span class="value" id="dr-today-count">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="label">Completed (Month)</span>
+            <span class="value" id="dr-month-completed">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Daily Schedule</h4>
+        <div id="doctor-appointments">Loading...</div>
+      </div>
+    </div>
+
+    <div id="admin-dashboard" class="dashboard-view container" hidden>
+      <div class="dashboard-header">
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <h3>Receptionist Dashboard</h3>
+          <button class="btn tiny logout-btn">Logout</button>
+        </div>
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 0;">
+          <div class="stat-item">
+            <span class="label">Pending Requests</span>
+            <span class="value" id="admin-pending-count">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="label">Total Confirmed</span>
+            <span class="value" id="admin-confirmed-count">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="label">System Load</span>
+            <span class="value">Normal</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Appointment Queue</h4>
+        <div id="admin-appointments">Loading...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Greenfield Hospital — Patient-first care</p>
+      <div class="hero-actions" style="justify-content: center; margin-top: 1rem;">
+        <button id="contrast-toggle" class="btn small">High Contrast</button>
+        <button id="dark-mode-toggle" class="btn small">Dark Mode</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/renderers.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
